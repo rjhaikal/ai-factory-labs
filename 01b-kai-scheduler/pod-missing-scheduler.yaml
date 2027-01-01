@@ -1,0 +1,22 @@
+# A GPU pod with a queue label but without schedulerName: kai-scheduler.
+# The default scheduler takes it and ignores the queue. Fix it by adding the schedulerName.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: missing-scheduler
+  namespace: kai-demo
+  labels:
+    kai.scheduler/queue: team-prod
+spec:
+  terminationGracePeriodSeconds: 0
+  tolerations:
+    - key: kwok.x-k8s.io/node
+      operator: Equal
+      value: fake
+      effect: NoSchedule
+  containers:
+    - name: app
+      image: registry.k8s.io/pause:3.9
+      resources:
+        limits:
+          nvidia.com/gpu: 1

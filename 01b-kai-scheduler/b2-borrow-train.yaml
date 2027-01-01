@@ -1,0 +1,33 @@
+# Changed from exercise-b-borrow.yaml (course): adds priorityClassName: train.
+# Pods in a preemptible priority class may borrow idle GPUs beyond their queue's quota,
+# and KAI takes them back (reclaim) when the owning queue needs them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-borrow
+  namespace: kai-demo
+spec:
+  replicas: 16
+  selector:
+    matchLabels:
+      app: prod-borrow
+  template:
+    metadata:
+      labels:
+        app: prod-borrow
+        kai.scheduler/queue: team-prod
+    spec:
+      schedulerName: kai-scheduler
+      priorityClassName: train
+      terminationGracePeriodSeconds: 0
+      tolerations:
+        - key: kwok.x-k8s.io/node
+          operator: Equal
+          value: fake
+          effect: NoSchedule
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.9
+          resources:
+            limits:
+              nvidia.com/gpu: 1

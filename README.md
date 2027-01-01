@@ -9,6 +9,7 @@ The platform these exercises run on is a separate repository, [ai-factory-gitops
 | Folder | Lesson | Runs on |
 |---|---|---|
 | [`01-gpu-scheduling/`](01-gpu-scheduling/) | Kubernetes GPU scheduling: fit, Pending reasons, queue pressure | Simulated GPU nodes |
+| [`01b-kai-scheduler/`](01b-kai-scheduler/) | Queues with KAI Scheduler: quota, borrowing, reclaim, gang scheduling | Simulated GPU nodes |
 
 More folders arrive as the lessons are done.
 

@@ -1,0 +1,61 @@
+# Lab-only queues for the reclaim exercise. They are not part of the platform: create them
+# by hand and delete them afterwards. Their quotas add up to the whole fleet (32), so when
+# the second team arrives there are really not enough GPUs.
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: lab-parent
+spec:
+  resources:
+    cpu:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    memory:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    gpu:
+      quota: 32
+      overQuotaWeight: 1
+      limit: -1
+---
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: lab-research
+spec:
+  parentQueue: lab-parent
+  resources:
+    cpu:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    memory:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    gpu:
+      quota: 16
+      overQuotaWeight: 1
+      limit: -1
+---
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: lab-prod
+spec:
+  parentQueue: lab-parent
+  resources:
+    cpu:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    memory:
+      quota: -1
+      overQuotaWeight: 1
+      limit: -1
+    gpu:
+      quota: 16
+      overQuotaWeight: 1
+      limit: -1

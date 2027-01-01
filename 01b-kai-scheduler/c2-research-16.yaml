@@ -1,0 +1,31 @@
+# Changed from exercise-c-reclaim.yaml (course): 16 replicas in the lab-only queue
+# lab-research. Applied after c2-prod-32.yaml, it makes KAI evict borrowed lab-prod pods.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: research-reclaim
+  namespace: kai-demo
+spec:
+  replicas: 16
+  selector:
+    matchLabels:
+      app: research-reclaim
+  template:
+    metadata:
+      labels:
+        app: research-reclaim
+        kai.scheduler/queue: lab-research
+    spec:
+      schedulerName: kai-scheduler
+      terminationGracePeriodSeconds: 0
+      tolerations:
+        - key: kwok.x-k8s.io/node
+          operator: Equal
+          value: fake
+          effect: NoSchedule
+      containers:
+        - name: app
+          image: registry.k8s.io/pause:3.9
+          resources:
+            limits:
+              nvidia.com/gpu: 1
