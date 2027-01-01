@@ -1,4 +1,4 @@
-# 01b - Queue-based GPU scheduling with KAI Scheduler
+# 02 - Queue-based GPU scheduling with KAI Scheduler
 
 The default scheduler hands out GPUs first come, first served. KAI Scheduler adds queues: each team gets a guaranteed quota, may borrow idle GPUs beyond it, gives them back when the owner returns, and can ask for a group of pods that starts all together or not at all.
 
