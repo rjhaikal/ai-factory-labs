@@ -24,3 +24,16 @@ Pick a sharing config with a node label. The keys are in the ConfigMap `gpu-shar
 ```bash
 kubectl label node <worker> nvidia.com/device-plugin.config=ts-4 --overwrite
 ```
+
+## Things the first run found
+
+- **Delete the placeholder Deployment after enabling the GPU Operator.** Without the operator, the fake-gpu-operator chart creates a Deployment `gpu-operator` with 0 replicas and a different selector. A selector cannot change, so Argo CD shows `ComparisonError ... spec.selector ... field is immutable`. Run `kubectl -n gpu-operator delete deployment gpu-operator` once. The same happens in reverse when you turn the operator off.
+- **The GPU Operator needs two NFD labels on the GPU node**, to pick images for the node's OS. With NFD off, it stops with `unable to retrieve OS name from label feature.node.kubernetes.io/system-os_release.ID`. Write them by hand, with the values of the node's OS:
+
+  ```bash
+  kubectl label node <worker> \
+    feature.node.kubernetes.io/system-os_release.ID=ubuntu \
+    feature.node.kubernetes.io/system-os_release.VERSION_ID=24.04
+  ```
+
+- **Clean the worker's disk afterwards.** The container toolkit leaves `/usr/local/nvidia/toolkit`, and k3s finds it there and adds NVIDIA runtimes to its containerd config on the next start. Delete the folder, then restart the k3s agent.
