@@ -1,0 +1,31 @@
+# Lesson 3, steps 2 and 3: a Deployment of pods that each ask for nvidia.com/gpu: 1,
+# pinned to the mock worker. Scale it to see whole GPUs, then time-sliced replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: share-demo
+  namespace: gpu-share
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      app: share-demo
+  template:
+    metadata:
+      labels:
+        app: share-demo
+    spec:
+      nodeSelector:
+        run.ai/simulated-gpu-node-pool: mock-a100
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: main
+          image: ubuntu:24.04
+          command: ["sleep", "infinity"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+              nvidia.com/gpu: 1

@@ -10,6 +10,7 @@ The platform these exercises run on is a separate repository, [ai-factory-gitops
 |---|---|---|
 | [`01-gpu-scheduling/`](01-gpu-scheduling/) | Kubernetes GPU scheduling: fit, Pending reasons, queue pressure | Simulated GPU nodes |
 | [`02-kai-scheduler/`](02-kai-scheduler/) | Queues with KAI Scheduler: quota, borrowing, reclaim, gang scheduling | Simulated GPU nodes |
+| [`03-gpu-sharing/`](03-gpu-sharing/) | Ways to share a GPU: whole GPUs, time-slicing, why MPS and MIG need more, vGPU | One real worker with a mock NVML library, and one simulated node |
 
 More folders arrive as the lessons are done.
 

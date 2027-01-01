@@ -1,0 +1,42 @@
+# Lesson 3, step 5c: an IMITATION of a MIG node. A KWOK node in the pool mig-imitation,
+# which only advertises MIG resource names (7 x mig-1g.10gb, 2 x mig-3g.40gb).
+# No GPU, no MIG mode, no MIG Manager. It shows the scheduling effect only.
+apiVersion: v1
+kind: Node
+metadata:
+  name: kwok-gpu-mig-0
+  annotations:
+    kwok.x-k8s.io/node: fake
+    node.alpha.kubernetes.io/ttl: "0"
+  labels:
+    kubernetes.io/arch: amd64
+    kubernetes.io/os: linux
+    kubernetes.io/hostname: kwok-gpu-mig-0
+    type: kwok
+    gpu-pool: mig-imitation
+    run.ai/simulated-gpu-node-pool: mig-imitation
+spec:
+  taints:
+    - key: kwok.x-k8s.io/node
+      value: fake
+      effect: NoSchedule
+status:
+  allocatable:
+    cpu: "96"
+    memory: 1024Gi
+    pods: "110"
+  capacity:
+    cpu: "96"
+    memory: 1024Gi
+    pods: "110"
+  nodeInfo:
+    architecture: amd64
+    operatingSystem: linux
+    kubeletVersion: fake
+    kubeProxyVersion: fake
+    containerRuntimeVersion: fake
+    kernelVersion: fake
+    osImage: fake
+    machineID: fake
+    systemUUID: fake
+    bootID: fake
